@@ -1,11 +1,15 @@
+import { useState } from 'react';
+
 import {
   BatteryIcon,
   FileTextIcon,
   RocketIcon,
   SignalIcon,
+  VideoIcon,
 } from '@/components/icons';
 import { StatusPill } from '@/components/ui/StatusPill';
 import { cn } from '@/utils';
+import { StreamModal } from '@/features/stream';
 import type { DroneDetail } from '../../types';
 import { LineChartPanel } from '../charts/LineChartPanel';
 import styles from './DroneDetailPanel.module.scss';
@@ -31,6 +35,8 @@ const STATUS_TONE_CLASS = {
 } as const;
 
 export function DroneDetailPanel({ detail }: DroneDetailPanelProps) {
+  const [streamOpen, setStreamOpen] = useState(false);
+
   return (
     <div className={styles.root}>
       <div className={styles.col}>
@@ -102,7 +108,15 @@ export function DroneDetailPanel({ detail }: DroneDetailPanelProps) {
         </div>
 
         <div className={styles.actions}>
-          <button type="button" className={styles.primaryAction}>
+          <button
+            type="button"
+            className={styles.primaryAction}
+            onClick={() => setStreamOpen(true)}
+          >
+            <VideoIcon size={16} />
+            Смотреть эфир
+          </button>
+          <button type="button" className={styles.secondaryAction}>
             <RocketIcon size={16} />
             Открыть миссию
           </button>
@@ -184,6 +198,14 @@ export function DroneDetailPanel({ detail }: DroneDetailPanelProps) {
           </ul>
         </div>
       </div>
+
+      {streamOpen && (
+        <StreamModal
+          droneName={detail.name}
+          subtitle={detail.currentMission.title}
+          onClose={() => setStreamOpen(false)}
+        />
+      )}
     </div>
   );
 }

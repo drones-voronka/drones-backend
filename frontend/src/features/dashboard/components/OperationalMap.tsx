@@ -18,6 +18,7 @@ import {
   HeatmapInset,
 } from '@/features/mission-demo';
 import { useStand, type FleetDrone } from '@/features/stand';
+import { StreamModal } from '@/features/stream';
 import styles from './OperationalMap.module.scss';
 
 /** Сектор демо-стенда: группа роя → DEM-тайл (демо-константа). */
@@ -83,6 +84,7 @@ function buildStats(drone: LiveDrone | null, info: FleetDrone | null) {
 export function OperationalMap() {
   const [fullscreen, setFullscreen] = useState(false);
   const [sectorIdx, setSectorIdx] = useState(0);
+  const [streamOpen, setStreamOpen] = useState(false);
 
   const sector = SECTORS[sectorIdx];
   const { swarm, fleet } = useStand();
@@ -154,6 +156,7 @@ export function OperationalMap() {
   }, [fullscreen]);
 
   return (
+    <>
     <div className={cn(styles.map, fullscreen && styles.fullscreen)}>
       {loading ? (
         // Рельеф ещё грузится — нейтральная заглушка вместо белой карты.
@@ -265,7 +268,11 @@ export function OperationalMap() {
               <button type="button" className={styles.openMission}>
                 Открыть миссию
               </button>
-              <button type="button" className={styles.stream}>
+              <button
+                type="button"
+                className={styles.stream}
+                onClick={() => setStreamOpen(true)}
+              >
                 <VideoIcon size={16} />
                 Эфир
               </button>
@@ -274,5 +281,14 @@ export function OperationalMap() {
         </TerrainSwarmMap>
       )}
     </div>
+
+    {streamOpen && (
+      <StreamModal
+        droneName={droneName}
+        subtitle={sector.label}
+        onClose={() => setStreamOpen(false)}
+      />
+    )}
+    </>
   );
 }

@@ -14,11 +14,13 @@ import type {
   Mission,
 } from '@/features/dashboard/types';
 import type {
+  BatteryRange,
   ChartPoint,
   DroneDetail,
   DroneKpi,
   DroneRow,
   DroneState,
+  SensorHealth,
 } from '@/features/drones/types';
 
 import {
@@ -343,6 +345,64 @@ function series(labels: string[], values: number[]): ChartPoint[] {
 }
 
 const HISTORY_LABELS = ['−30м', '−25м', '−20м', '−15м', '−10м', '−5м', 'сейчас'];
+
+/** Живая аналитика парка для страницы «Дроны». */
+export interface FleetAnalytics {
+  batteryRanges: BatteryRange[];
+  sensorHealth: SensorHealth;
+  techSeries: ChartPoint[];
+  navSeries: ChartPoint[];
+}
+
+// Гистограмма зарядов
+function batteryRanges(fleet: FleetDrone[]): BatteryRange[] {
+  const buckets = [0, 0, 0, 0, 0];
+  for (const d of fleet) {
+    const idx = Math.min(4, Math.floor(d.battery / 20));
+    buckets[idx] += 1;
+  }
+  return [
+    { label: '0–20%', count: buckets[0] },
+    { label: '20–40%', count: buckets[1] },
+    { label: '40–60%', count: buckets[2] },
+    { label: '60–80%', count: buckets[3] },
+    { label: '80–100%', count: buckets[4] },
+  ];
+}
+
+// Здоровье датчиков
+function sensorHealth(fleet: FleetDrone[]): SensorHealth {
+  const warning = fleet.filter((d) => d.src === 'TRN' && d.present).length;
+  const error = fleet.filter((d) => d.status === 'incident').length;
+  return { total: TOTAL, ok: TOTAL - warning - error, warning, error };
+}
+
+/** Сборка аналитики парка из живого состояния и истории метрик. */
+export function buildAnalytics(
+  fleet: FleetDrone[],
+  techHistory: number[],
+  navHistory: number[],
+): FleetAnalytics {
+  return {
+    batteryRanges: batteryRanges(fleet),
+    sensorHealth: sensorHealth(fleet),
+    techSeries: series(HISTORY_LABELS, techHistory),
+    navSeries: series(HISTORY_LABELS, navHistory),
+  };
+}
+
+/** Текущая «техническая исправность» парка, % (по износу). */
+export function techConditionNow(fleet: FleetDrone[]): number {
+  const avgWear = fleet.reduce((a, d) => a + d.wear, 0) / (fleet.length || 1);
+  return Math.round(100 - avgWear);
+}
+
+/** Текущая навигационная надёжность парка, % (по conf активных). */
+export function navReliabilityNow(fleet: FleetDrone[]): number {
+  const air = fleet.filter((d) => d.present);
+  if (!air.length) return 0;
+  return Math.round((air.reduce((a, d) => a + d.conf, 0) / air.length) * 100);
+}
 
 /** Живая деталь борта для страницы «Дроны/:id». */
 export function buildLiveDetail(d: FleetDrone): DroneDetail {

@@ -21,8 +21,12 @@ import { advanceSynth, initSynth, FLEET, SECTOR_LABEL, type Synth } from './synt
 import {
   deriveStandModel,
   buildUserMission,
+  buildAnalytics,
+  techConditionNow,
+  navReliabilityNow,
   type StandModel,
   type NewMissionInput,
+  type FleetAnalytics,
 } from './model';
 
 /** Значение контекста: сырой рой + живая модель + журнал. */
@@ -30,9 +34,14 @@ export interface StandValue extends StandModel {
   swarm: SwarmTelemetry;
   connected: boolean;
   actionLog: ActionLogEntry[];
+  /** Живая аналитика парка (графики страницы «Дроны»). */
+  analytics: FleetAnalytics;
   /** Регистрирует миссию из визарда — она появляется на «Главной». */
   createMission: (input: NewMissionInput) => void;
 }
+
+/** Длина окна истории метрик (7 точек графика). */
+const HISTORY_LEN = 7;
 
 export const StandContext = createContext<StandValue | null>(null);
 
@@ -63,6 +72,8 @@ export function StandProvider({ children }: { children: ReactNode }) {
   const synthRef = useRef<Map<string, Synth>>(initSynth());
   const prevSrcRef = useRef<Map<string, LiveDrone['src']>>(new Map());
   const seqRef = useRef(0);
+  const techHistRef = useRef<number[]>(Array(HISTORY_LEN).fill(88));
+  const navHistRef = useRef<number[]>(Array(HISTORY_LEN).fill(96));
   const [tick, setTick] = useState(0);
   const [actionLog, setActionLog] = useState<ActionLogEntry[]>(SEED_LOG);
   const [userMissions, setUserMissions] = useState<Mission[]>([]);
@@ -147,15 +158,32 @@ export function StandProvider({ children }: { children: ReactNode }) {
     return deriveStandModel(live, synthRef.current, tick, userMissions);
   }, [swarm.drones, tick, userMissions]);
 
+  // Прокрутка истории метрик раз в тик синтетики.
+  useEffect(() => {
+    const pushCapped = (buf: number[], v: number) => {
+      buf.push(v);
+      if (buf.length > HISTORY_LEN) buf.shift();
+    };
+    pushCapped(techHistRef.current, techConditionNow(model.fleet));
+    pushCapped(navHistRef.current, navReliabilityNow(model.fleet));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tick]);
+
+  const analytics = useMemo(
+    () => buildAnalytics(model.fleet, techHistRef.current, navHistRef.current),
+    [model.fleet],
+  );
+
   const value = useMemo<StandValue>(
     () => ({
       ...model,
       swarm,
       connected: swarm.connected,
       actionLog,
+      analytics,
       createMission,
     }),
-    [model, swarm, actionLog, createMission],
+    [model, swarm, actionLog, analytics, createMission],
   );
 
   return <StandContext.Provider value={value}>{children}</StandContext.Provider>;

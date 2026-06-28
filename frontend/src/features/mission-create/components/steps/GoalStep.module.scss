@@ -1,0 +1,188 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.sub {
+  margin: 0;
+  font-size: 14px;
+  color: #8c9aab;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groupLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    border-color: #354150;
+  }
+}
+
+.cardActive {
+  border-color: #18c0e5;
+  background-color: rgba(0, 169, 214, 0.08);
+}
+
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: #1d242c;
+  border: 0.8px solid #27313c;
+  color: #4cd8f4;
+}
+
+.cardActive .cardIcon {
+  background-color: rgba(0, 169, 214, 0.16);
+  border-color: transparent;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.cardDesc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8c9aab;
+}
+
+.tags {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #aebbc9;
+
+  svg {
+    color: #2fc98b;
+  }
+}
+
+// ─── Custom mission (wide) ──────────────────────────────
+.customCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #354150;
+  }
+}
+
+.customBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+// ─── Auto config ────────────────────────────────────────
+.auto {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 0.8px solid #27313c;
+  background-color: #131820;
+}
+
+.autoTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.autoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #27313c;
+}
+
+.autoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background-color: #171d24;
+}
+
+.autoLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.autoValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f4f7fa;
+}

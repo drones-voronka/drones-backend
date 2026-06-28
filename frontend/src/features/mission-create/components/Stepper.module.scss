@@ -1,0 +1,80 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.6px solid #354150;
+  background-color: #15191f;
+  color: #8c9aab;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.completed {
+  border-color: #2fc98b;
+  background-color: #2fc98b;
+  color: #0d1014;
+}
+
+.active {
+  border-color: #18c0e5;
+  background-color: rgba(24, 192, 229, 0.08);
+  color: #4cd8f4;
+  box-shadow: 0 0 0 4px rgba(24, 192, 229, 0.12);
+}
+
+.check {
+  display: inline-flex;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8c9aab;
+  white-space: nowrap;
+}
+
+.labelOn {
+  color: #f4f7fa;
+}
+
+// ─── Connector ──────────────────────────────────────────
+.connector {
+  position: relative;
+  flex: 1;
+  min-width: 24px;
+  height: 2px;
+  margin: 0 12px;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background-color: #27313c;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background-color: #2fc98b;
+  transform: scaleX(0);
+  transform-origin: left center;
+}

@@ -1,0 +1,11 @@
+{
+  "identities": [
+    {
+      "name": "bespilotki",
+      "credentials": [
+        { "accessKey": "bespilotki", "secretKey": "bespilotki" }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

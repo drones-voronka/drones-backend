@@ -1,0 +1,97 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 259px;
+  padding: 16.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22.5px;
+  color: #f4f7fa;
+}
+
+.gaugeWrap {
+  position: relative;
+  height: 120px;
+}
+
+.gaugeSvg {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.gaugeCenter {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gaugeValue {
+  font-size: 26px;
+  font-weight: 700;
+  color: #f4f7fa;
+}
+
+.gaugeLabel {
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #aebbc9;
+}
+
+.dotGreen,
+.dotYellow,
+.dotRed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotGreen {
+  background-color: #2fc98b;
+}
+
+.dotYellow {
+  background-color: #f2b84b;
+}
+
+.dotRed {
+  background-color: #f15c63;
+}
+
+.legendValue {
+  margin-left: auto;
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #f4f7fa;
+}

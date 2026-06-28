@@ -1,0 +1,14 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  background-color: $color-surface-control;
+  border: 1px solid $color-border;
+  color: $color-text;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}

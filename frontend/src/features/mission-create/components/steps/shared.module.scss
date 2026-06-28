@@ -1,0 +1,75 @@
+// Shared layout + card primitives for the map-based steps (zone/params/risk/confirm).
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 16px;
+  align-items: stretch;
+  min-height: 540px;
+}
+
+.map {
+  height: 100%;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #8c9aab;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.metric,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 0.8px solid #21282f;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.label {
+  font-size: 13px;
+  color: #8c9aab;
+}
+
+.value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f4f7fa;
+}

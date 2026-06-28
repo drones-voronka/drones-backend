@@ -1,0 +1,188 @@
+// ─── Pre-launch checks ──────────────────────────────────
+.checks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #27313c;
+}
+
+.checkCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background-color: #1b212a;
+}
+
+.checkLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.checkValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+// ─── Note + launch actions ──────────────────────────────
+.note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #131820;
+  border: 0.8px solid #21282f;
+  font-size: 12px;
+  color: #8c9aab;
+}
+
+.launchActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0.8px solid #354150;
+  border-radius: 8px;
+  background-color: #1d242c;
+  color: #aebbc9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+    border-color: #00a9d6;
+  }
+}
+
+.launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #00a9d6;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #18c0e5;
+  }
+}
+
+// ─── Confirm modal ──────────────────────────────────────
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(8, 11, 15, 0.7);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.15s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+  border-radius: 14px;
+  background-color: #1b212a;
+  border: 0.8px solid #354150;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  animation: pop-in 0.18s ease;
+}
+
+.modalTitle {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.modalText {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #8c9aab;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel {
+  height: 38px;
+  padding: 0 16px;
+  border: 0.8px solid #354150;
+  border-radius: 8px;
+  background-color: #1d242c;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+  }
+}
+
+.confirm {
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #00a9d6;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #18c0e5;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

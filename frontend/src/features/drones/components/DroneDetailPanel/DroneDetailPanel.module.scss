@@ -1,0 +1,359 @@
+.root {
+  display: grid;
+  grid-template-columns: 427px 427px 1fr;
+  gap: 25px;
+  width: 100%;
+  min-height: 533px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.colDiagnostics {
+  min-width: 0;
+}
+
+.missionCard {
+  padding: 12.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.sectionLabel {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.missionTitle {
+  margin: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  color: #f4f7fa;
+}
+
+.etaBadge {
+  font-size: 11px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  padding: 8.8px 12.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.metricLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.metricValue {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-top: 4px;
+  font-family: $font-mono;
+  font-size: 18px;
+  font-weight: 500;
+  color: #f4f7fa;
+}
+
+.metricUnit {
+  font-size: 14px;
+  color: #aebbc9;
+}
+
+.statusCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 20px;
+}
+
+.statusKey {
+  font-size: 14px;
+  color: #aebbc9;
+}
+
+.statusValue {
+  font-size: 14px;
+  color: #f4f7fa;
+}
+
+.signalValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #2dd07f;
+}
+
+.signalIcon {
+  color: #2dd07f;
+}
+
+.batteryValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #2dd07f;
+}
+
+.batteryIcon {
+  color: #2dd07f;
+}
+
+.navBadge {
+  max-width: 240px;
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 17px;
+  margin-top: auto;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.primaryAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: $color-primary;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+}
+
+.secondaryAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  border: 0.8px solid #354150;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #232b34;
+  }
+}
+
+.incidents {
+  padding-bottom: 8px;
+}
+
+.incidentsTitle {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8c9aab;
+}
+
+.noIncidents {
+  margin: 0;
+  font-size: 14px;
+  color: #8c9aab;
+}
+
+.incidentRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.incidentDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #f2b53d;
+  flex-shrink: 0;
+}
+
+.incidentLabel {
+  font-size: 15px;
+  color: #f4f7fa;
+}
+
+.incidentTime {
+  font-size: 13px;
+  color: #8c9aab;
+}
+
+.chartPanel {
+  min-height: auto;
+}
+
+.diagnosticsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+  min-height: 533px;
+}
+
+.droneVisual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 321px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.droneImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.hotspot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+
+.hotspotNormal {
+  background-color: #2dd07f;
+}
+
+.hotspotWarning {
+  background-color: #f2b53d;
+}
+
+.hotspotCritical {
+  background-color: #ff5c5c;
+}
+
+.hotspotInfo {
+  background-color: #4a9eff;
+}
+
+.hotspotNeutral {
+  background-color: #8c9aab;
+}
+
+.componentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.componentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 20px;
+}
+
+.componentLabel {
+  font-size: 14px;
+  color: #f4f7fa;
+}
+
+.componentStatus {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.statusNormal {
+  color: #2dd07f;
+}
+
+.statusWarning {
+  color: #f2b53d;
+}
+
+.statusCritical {
+  color: #ff5c5c;
+}
+
+.statusInfo {
+  color: #4a9eff;
+}
+
+.statusNeutral {
+  color: #8c9aab;
+}
+
+@media (max-width: 1400px) {
+  .root {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colDiagnostics {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .root {
+    grid-template-columns: 1fr;
+  }
+}

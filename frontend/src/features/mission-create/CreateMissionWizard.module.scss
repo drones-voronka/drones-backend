@@ -1,0 +1,72 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1525px;
+  height: 100%;
+  min-height: 0;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crumbLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  color: #8c9aab;
+  cursor: pointer;
+
+  &:hover {
+    color: #4cd8f4;
+  }
+}
+
+.crumbSep {
+  color: #5b6776;
+}
+
+.crumbCurrent {
+  font-size: 12px;
+  color: #aebbc9;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  color: #f4f7fa;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #8c9aab;
+}
+
+.body {
+  flex-shrink: 0;
+}

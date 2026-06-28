@@ -1,0 +1,246 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.map {
+  position: relative;
+  flex: 1;
+  min-height: 480px;
+  border-radius: 14px;
+  border: 0.8px solid #27313c;
+  background-color: #0d1014;
+  overflow: hidden;
+}
+
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  border-radius: 0;
+  border: 0;
+}
+
+// Интерактивная карта заполняет блок целиком.
+.flightMap {
+  height: 100%;
+  border-radius: inherit;
+}
+
+// ─── Заглушка загрузки рельефа ──────────────────────────
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #8c9aab;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid #27313c;
+  border-top-color: #00a9d6;
+  animation: mm-spin 0.8s linear infinite;
+}
+
+@keyframes mm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ─── Переключатель сектора ──────────────────────────────
+.sectors {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1200;
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: rgba(13, 16, 20, 0.85);
+  border: 0.8px solid #27313c;
+}
+
+.sectorBtn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: #aebbc9;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}
+
+.sectorBtnActive {
+  background-color: #18c0e5;
+  color: #07222b;
+}
+
+// ─── Подсказка по планированию ──────────────────────────
+.hint {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  background-color: rgba(13, 16, 20, 0.85);
+  border: 0.8px solid #27313c;
+  color: #aebbc9;
+  font-size: 12px;
+}
+
+.hintActions {
+  display: inline-flex;
+  gap: 6px;
+  margin-left: 4px;
+}
+
+.hintBtn {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 0.8px solid #354150;
+  background-color: rgba(23, 29, 36, 0.9);
+  color: #cfe3ff;
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+    color: #f4f7fa;
+  }
+}
+
+// Кнопка «развернуть/свернуть» поверх карты.
+.expand {
+  position: absolute;
+  top: 16px;
+  right: 60px; // левее штатного переключателя слоёв leaflet
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: rgba(23, 29, 36, 0.9);
+  border: 0.8px solid #354150;
+  color: #aebbc9;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+    border-color: #00a9d6;
+  }
+}
+
+// ─── Mini drone card ────────────────────────────────────
+.droneCard {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1200;
+  width: 184px;
+  border-radius: 12px;
+  background-color: rgba(29, 36, 44, 0.96);
+  border: 0.8px solid #354150;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.droneHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.droneName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.droneId {
+  margin: 2px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #8c9aab;
+}
+
+.droneBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: rgba(242, 184, 75, 0.14);
+  color: #f2b84b;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.droneBadgeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.droneStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background-color: #27313c;
+  border-top: 0.8px solid #27313c;
+}
+
+.droneStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background-color: #1d242c;
+}
+
+.droneStatValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: $font-mono;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.droneStatLabel {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}

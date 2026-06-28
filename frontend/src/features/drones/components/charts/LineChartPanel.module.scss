@@ -1,0 +1,64 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 259px;
+  padding: 16.8px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.compact {
+  min-height: 0;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22.5px;
+  color: #f4f7fa;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.axisLabel {
+  fill: #8c9aab;
+  font-size: 7px;
+}
+
+.primary {
+  .area {
+    fill: rgba(0, 169, 214, 0.12);
+  }
+
+  .line {
+    stroke: #00a9d6;
+    stroke-width: 1.5;
+  }
+
+  .dot {
+    fill: #00a9d6;
+  }
+}
+
+.success {
+  .area {
+    fill: rgba(47, 201, 139, 0.12);
+  }
+
+  .line {
+    stroke: #2fc98b;
+    stroke-width: 1.5;
+  }
+
+  .dot {
+    fill: #2fc98b;
+  }
+}

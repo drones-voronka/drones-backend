@@ -1,0 +1,33 @@
+logLevel: info
+api: yes
+apiAddress: :9997
+
+rtsp: yes
+rtspAddress: :8554
+webrtc: yes
+webrtcAddress: :8889
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+
+record: yes
+recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+recordFormat: fmp4
+recordSegmentDuration: 30s
+
+pathDefaults:
+  runOnReady: >
+    curl -s -X POST http://app:8000/internal/media/streams
+    -H "X-Internal-Secret: $MEDIA_INTERNAL_SECRET"
+    -H "Content-Type: application/json"
+    -d "{\"aircraft_id\":\"$MTX_PATH\",\"path\":\"$MTX_PATH\",\"state\":\"active\",\"org_id\":\"$MEDIA_DEFAULT_ORG\",\"team_id\":\"$MEDIA_DEFAULT_TEAM\"}"
+  runOnNotReady: >
+    curl -s -X POST http://app:8000/internal/media/streams
+    -H "X-Internal-Secret: $MEDIA_INTERNAL_SECRET"
+    -H "Content-Type: application/json"
+    -d "{\"aircraft_id\":\"$MTX_PATH\",\"path\":\"$MTX_PATH\",\"state\":\"idle\",\"org_id\":\"$MEDIA_DEFAULT_ORG\",\"team_id\":\"$MEDIA_DEFAULT_TEAM\"}"
+  runOnRecordSegmentComplete: >
+    python3 /usr/local/bin/uploader.py "$MTX_SEGMENT_PATH" "$MTX_PATH"
+
+paths:
+  all_others:

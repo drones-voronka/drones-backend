@@ -1,0 +1,15 @@
+# Провайдер дашбордов: Grafana подхватит все JSON из указанной папки.
+# Кладите готовые дашборды в infra/grafana/provisioning/dashboards/json/
+apiVersion: 1
+
+providers:
+  - name: bespilotki
+    orgId: 1
+    folder: "Полёт вслепую"
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json
+      foldersFromFilesStructure: true

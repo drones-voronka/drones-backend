@@ -1,0 +1,164 @@
+.card {
+  width: 360px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: #171d24;
+  border: 0.8px solid #27313c;
+}
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+// ─── Gauge ──────────────────────────────────────────────
+.gauge {
+  position: relative;
+  align-self: center;
+  width: 220px;
+  margin: 8px 0;
+}
+
+.gaugeSvg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.gaugeCenter {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gaugeValue {
+  font-family: $font-mono;
+  font-size: 34px;
+  font-weight: 700;
+  color: #f4f7fa;
+  line-height: 1;
+}
+
+.gaugeLabel {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+// ─── Legend ─────────────────────────────────────────────
+.legend {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #cdd6e0;
+  }
+}
+
+.legendValue {
+  margin-left: auto;
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #f4f7fa;
+}
+
+.dotGreen,
+.dotYellow,
+.dotGray {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dotGreen {
+  background-color: #2fc98b;
+}
+.dotYellow {
+  background-color: #f2b84b;
+}
+.dotGray {
+  background-color: #8c9aab;
+}
+
+// ─── Average charge ─────────────────────────────────────
+.charge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 0.8px solid #27313c;
+  font-size: 13px;
+  color: #cdd6e0;
+}
+
+.chargeIcon {
+  color: #8c9aab;
+}
+
+.chargeValue {
+  margin-left: auto;
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #2fc98b;
+}
+
+// ─── Footer ─────────────────────────────────────────────
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.open {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #354150;
+  background-color: #202731;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+    color: #f4f7fa;
+  }
+}
+
+.history {
+  border: 0;
+  background: transparent;
+  color: #4cd8f4;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #7fe6fa;
+  }
+}

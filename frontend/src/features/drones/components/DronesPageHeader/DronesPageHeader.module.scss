@@ -1,0 +1,99 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crumbLink {
+  font-size: 12px;
+  color: $color-text-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: #4cd8f4;
+  }
+}
+
+.crumbSep {
+  color: #5b6776;
+}
+
+.crumbCurrent {
+  font-size: 12px;
+  color: #aebbc9;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  color: $color-text;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: $color-text-muted;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: $radius-md;
+  border: 0.8px solid #354150;
+  background-color: #1d242c;
+  color: $color-text;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: $radius-md;
+  background-color: $color-primary;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+}

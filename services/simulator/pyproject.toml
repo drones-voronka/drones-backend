@@ -1,0 +1,20 @@
+[project]
+name = "bespilotki-simulator"
+version = "0.1.0"
+description = "Симулятор роя БПЛА: поток телеметрии в ingestion для IRL-демо"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets==14.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

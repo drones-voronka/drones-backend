@@ -1,0 +1,135 @@
+// ─── Попап траектории ────────────────────────────────────
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+
+  strong {
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  span {
+    font-size: 12px;
+    color: #475569;
+  }
+}
+
+// ─── Кнопка «вернуться к траектории» ─────────────────────
+.recenter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 0.8px solid #27313c;
+  background-color: rgba(13, 16, 20, 0.92);
+  color: #cbd5e1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: #fff;
+    border-color: #3a4756;
+    background-color: rgba(20, 26, 32, 0.95);
+  }
+}
+
+// ─── Легенда ─────────────────────────────────────────────
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 0.8px solid #27313c;
+  background-color: rgba(13, 16, 20, 0.88);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lineRed,
+.lineGreen {
+  width: 18px;
+  height: 0;
+  border-top-width: 3px;
+  border-top-style: solid;
+  border-radius: 2px;
+}
+
+.lineRed {
+  border-top-color: #f15c63;
+}
+
+.lineGreen {
+  border-top-color: #2fc98b;
+}
+
+.dotBlue {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #3b8cff;
+  border: 1.5px solid #fff;
+  box-sizing: border-box;
+}
+
+// ─── Иконка точки старта (рендерится leaflet через divIcon) ─
+:global {
+  .flight-map-start-icon {
+    position: relative;
+  }
+
+  .fm-start-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #f8b84e;
+    box-shadow: 0 0 10px rgba(248, 184, 78, 0.6);
+    animation: fm-start-pulse 2s ease-out infinite;
+  }
+
+  .fm-start-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #f8b84e;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes fm-start-pulse {
+    0% {
+      transform: scale(0.7);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.15);
+      opacity: 0.4;
+    }
+  }
+}

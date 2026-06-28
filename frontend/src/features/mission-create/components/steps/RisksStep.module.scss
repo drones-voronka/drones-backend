@@ -1,0 +1,118 @@
+.riskGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.riskCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.riskHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.riskTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f4f7fa;
+
+  svg {
+    color: #8c9aab;
+  }
+}
+
+.riskValue {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f4f7fa;
+}
+
+.riskDesc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #8c9aab;
+}
+
+.riskHint {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #4cd8f4;
+}
+
+// ─── Overall risk gauge ─────────────────────────────────
+.overallValue {
+  font-size: 26px;
+  font-weight: 700;
+  color: #f2b84b;
+}
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gaugeTrack {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background-color: $color-border;
+}
+
+.gaugeMarker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #f4f7fa;
+  border: 3px solid #f2b84b;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.gaugeLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+// ─── Recommendations ────────────────────────────────────
+.recs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 0.8px solid #21282f;
+}
+
+.recsTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.rec {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #aebbc9;
+}

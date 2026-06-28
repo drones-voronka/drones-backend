@@ -1,0 +1,121 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background-color: #171d24;
+  border: 0.8px solid #27313c;
+}
+
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 280px;
+  height: 40px;
+  padding: 0 12.8px;
+  border-radius: 8px;
+  background-color: #1d242c;
+  border: 0.8px solid #354150;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: #8c9aab;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 14px;
+
+  &::placeholder {
+    color: #8c9aab;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12.8px;
+  border-radius: 8px;
+  background-color: #1d242c;
+  border: 0.8px solid #354150;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+  }
+}
+
+.chipLabel {
+  color: #8c9aab;
+}
+
+.chipValue {
+  color: #f4f7fa;
+  font-weight: 500;
+}
+
+.chipChevron {
+  color: #8c9aab;
+}
+
+.filtersFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.total {
+  font-size: 12px;
+  color: #8c9aab;
+}
+
+.footActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reset,
+.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aebbc9;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}

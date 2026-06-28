@@ -1,0 +1,56 @@
+.group {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  width: 100%;
+}
+
+.cell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 64px;
+  padding: 0 $space-sm;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-bg;
+  color: $color-text;
+  font-family: $font-display;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: $color-text-muted;
+    opacity: 0.5;
+    letter-spacing: 0;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: #3d4654;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-focus;
+    box-shadow: 0 0 0 3px rgba(24, 192, 229, 0.18);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.invalid {
+  border-color: $color-danger;
+
+  &:focus {
+    border-color: $color-danger;
+    box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.18);
+  }
+}

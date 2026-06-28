@@ -1,0 +1,129 @@
+// ─── Map toolbar ────────────────────────────────────────
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 0.8px solid #354150;
+  background-color: #1d242c;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+  }
+}
+
+.toolGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aebbc9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}
+
+// ─── GNSS forecast box ──────────────────────────────────
+.gnss {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: rgba(242, 184, 75, 0.08);
+  border: 0.8px solid rgba(242, 184, 75, 0.3);
+}
+
+.gnssHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f2b84b;
+}
+
+.gnssText {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c6cfd9;
+}
+
+.gnssHint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4cd8f4;
+}
+
+// ─── Point actions ──────────────────────────────────────
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 0.8px solid #354150;
+  background-color: #1d242c;
+  color: #f4f7fa;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #00a9d6;
+  }
+}
+
+.actionGhost {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aebbc9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}

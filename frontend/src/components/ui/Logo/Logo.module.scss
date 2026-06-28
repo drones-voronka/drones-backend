@@ -1,0 +1,34 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  color: $color-text;
+}
+
+.mark {
+  color: $color-text;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-family: $font-display;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sm {
+  gap: $space-sm;
+
+  .wordmark {
+    font-size: 13px;
+  }
+}
+
+.lg {
+  gap: $space-md;
+
+  .wordmark {
+    font-size: 21px;
+  }
+}

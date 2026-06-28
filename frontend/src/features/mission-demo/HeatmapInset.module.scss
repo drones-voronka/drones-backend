@@ -1,0 +1,49 @@
+// Инсет-панель хитмапы TRN в углу карты, плавно появляется.
+.inset {
+  position: absolute;
+  top: 56px;
+  right: 16px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgba(13, 16, 20, 0.92);
+  border: 0.8px solid #354150;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: heatmap-in 280ms ease-out;
+}
+
+@keyframes heatmap-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.head {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #aebbc9;
+}
+
+.canvas {
+  width: 208px;
+  height: 120px;
+  border-radius: 6px;
+  border: 0.8px solid #27313c;
+  image-rendering: pixelated;
+}
+
+.peak {
+  margin: 0;
+  font-size: 11px;
+  color: #f4f7fa;
+}

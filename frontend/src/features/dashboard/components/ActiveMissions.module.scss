@@ -1,0 +1,172 @@
+.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background-color: #171d24;
+  border: 0.8px solid #27313c;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 0.8px solid #27313c;
+}
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.create {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #00a9d6;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #18c0e5;
+  }
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 160px 200px 80px 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 0.8px solid #27313c;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.headRow {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #8c9aab;
+}
+
+.mission {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.code {
+  font-family: $font-mono;
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+.title {
+  font-size: 13px;
+  color: #f4f7fa;
+}
+
+.progressCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #27313c;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fillNormal {
+  background-color: #2fc98b;
+}
+.fillWarning {
+  background-color: #f2b84b;
+}
+.fillCritical {
+  background-color: #f15c63;
+}
+.fillInfo {
+  background-color: #5aa9ff;
+}
+.fillNeutral {
+  background-color: #8c9aab;
+}
+
+.percent {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: #aebbc9;
+  min-width: 34px;
+}
+
+.eta {
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #aebbc9;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.open {
+  border: 0;
+  background: transparent;
+  color: #4cd8f4;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: #7fe6fa;
+  }
+}
+
+.mapBtn {
+  display: inline-flex;
+  border: 0;
+  background: transparent;
+  color: #8c9aab;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}

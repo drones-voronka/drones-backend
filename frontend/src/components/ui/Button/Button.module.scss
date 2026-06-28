@@ -1,0 +1,67 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-sm;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Sizes ──────────────────────────────────────────────
+.md {
+  padding: $space-sm $space-md;
+  font-size: 14px;
+}
+
+.lg {
+  padding: $space-md;
+  font-size: 16px;
+  border-radius: $radius-lg;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// ─── Variants ───────────────────────────────────────────
+.primary {
+  background-color: $color-primary;
+  color: $color-text-inverse;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+}
+
+.secondary {
+  background-color: $color-surface-control;
+  border-color: $color-border;
+  color: $color-text;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+  }
+}
+
+.danger {
+  background-color: $color-danger;
+  color: #fff;
+}

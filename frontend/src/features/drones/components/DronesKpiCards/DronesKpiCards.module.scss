@@ -1,0 +1,122 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  width: 100%;
+
+  @media (max-width: 1400px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 112px;
+  padding: 16.8px;
+  border-radius: 14px;
+  border: 0.8px solid #27313c;
+  background-color: #171d24;
+}
+
+.normal {
+  border-color: #2fc98b;
+
+  .icon {
+    color: #2fc98b;
+  }
+}
+
+.warning {
+  border-color: #f2b84b;
+
+  .icon {
+    color: #f2b84b;
+  }
+}
+
+.critical {
+  border-color: #f15c63;
+
+  .icon {
+    color: #f15c63;
+  }
+}
+
+.info {
+  border-color: #5aa9ff;
+
+  .icon {
+    color: #5aa9ff;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 6px;
+}
+
+.label {
+  font-size: 12px;
+  color: #8c9aab;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 6px;
+}
+
+.value {
+  font-family: $font-mono;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 30px;
+  letter-spacing: -0.75px;
+  color: $color-text;
+}
+
+.progressWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.progressBar {
+  width: 100%;
+}
+
+.progressLabel {
+  align-self: flex-end;
+  font-family: $font-mono;
+  font-size: 11px;
+}
+
+.progressNormal {
+  color: #2fc98b;
+}
+
+.progressWarning {
+  color: #f2b84b;
+}

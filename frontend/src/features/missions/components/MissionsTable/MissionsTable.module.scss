@@ -1,0 +1,55 @@
+@use '@/styles/scrollbar' as scrollbar;
+
+.wrap {
+  overflow-x: auto;
+  @include scrollbar.custom-scrollbar(6px);
+}
+
+.table {
+  min-width: 1200px;
+  border-radius: 10px;
+  background-color: #171d24;
+  border: 0.8px solid #27313c;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns:
+    40px minmax(170px, 1.4fr) 120px 132px minmax(100px, 1fr)
+    minmax(100px, 1fr) 112px 108px minmax(140px, 1.4fr) 112px 180px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.8px solid #27313c;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.headRow {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  background-color: #1d242c;
+  border-bottom: 0.8px solid #354150;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.checkCol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.checkbox {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid #354150;
+  background-color: #0d1014;
+}

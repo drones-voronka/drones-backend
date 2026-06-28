@@ -1,0 +1,23 @@
+[project]
+name = "bespilotki-mavlink-bridge"
+version = "0.1.0"
+description = "MAVLink-мост: MAVSDK ↔ внутренний контракт телеметрии/команд"
+requires-python = ">=3.11"
+dependencies = [
+    "mavsdk==3.15.3",
+    "aio-pika==9.5.4",
+    "websockets==14.1",
+    "prometheus-client==0.21.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

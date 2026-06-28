@@ -1,0 +1,20 @@
+[project]
+name = "bespilotki-media-uploader"
+version = "0.1.0"
+description = "Sidecar: заливка записанных сегментов MediaMTX в SeaweedFS + регистрация в app"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3==1.35.99",
+    "httpx==0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.uv]
+package = false

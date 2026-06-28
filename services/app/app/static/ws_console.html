@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WS-консоль — Полёт вслепую</title>
+  <style>
+    :root {
+      --bg: #0f1115; --panel: #171a21; --line: #262b36; --fg: #d7dce5;
+      --muted: #8b94a7; --accent: #4f8cff; --ok: #3ecf8e; --err: #ff6b6b; --warn: #f5a623;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    header {
+      padding: 16px 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    header h1 { font-size: 16px; margin: 0; }
+    header a { color: var(--accent); text-decoration: none; }
+    .muted { color: var(--muted); }
+    main { display: grid; grid-template-columns: 360px 1fr; gap: 0; height: calc(100vh - 58px); }
+    .side { padding: 16px 20px; border-right: 1px solid var(--line); overflow: auto; }
+    .field { margin-bottom: 14px; }
+    label { display: block; color: var(--muted); margin-bottom: 4px; font-size: 12px; }
+    select, input, textarea, button {
+      width: 100%; background: var(--panel); color: var(--fg);
+      border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: inherit;
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    button { cursor: pointer; transition: border-color .15s, background .15s; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+    .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .dot.off { background: var(--err); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; white-space: pre-wrap; }
+    .log { padding: 12px 16px; overflow: auto; background: #0b0d11; }
+    .log .entry { border-bottom: 1px solid var(--line); padding: 6px 0; white-space: pre-wrap; word-break: break-word; }
+    .log .meta { color: var(--muted); font-size: 11px; }
+    .log .rx { color: var(--fg); }
+    .log .tx { color: var(--accent); }
+    .log .sys { color: var(--warn); }
+    .log .e { color: var(--err); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+    .toolbar .count { font-size: 12px; color: var(--muted); }
+    .pill { font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WS-консоль</h1>
+    <span class="muted">живой просмотр WebSocket-каналов GCS</span>
+    <span style="margin-left:auto"><a href="/docs">← Swagger</a></span>
+  </header>
+
+  <main>
+    <section class="side">
+      <div class="field">
+        <label>Канал</label>
+        <select id="channel"></select>
+        <div class="hint" id="chanHint"></div>
+      </div>
+
+      <div class="field" id="droneField" style="display:none">
+        <label>drone_id</label>
+        <input id="droneId" value="uav-1" />
+      </div>
+
+      <div class="field">
+        <label>URL</label>
+        <input id="url" readonly />
+      </div>
+
+      <div class="field row">
+        <button class="primary" id="connectBtn">Connect</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+      </div>
+
+      <div class="field">
+        <span class="status"><span class="dot" id="dot"></span><span id="statusText">отключено</span></span>
+      </div>
+
+      <div class="field">
+        <label>Отправить (текст или JSON)</label>
+        <textarea id="payload" placeholder='{"focus": "alpha-1"}'></textarea>
+        <button id="sendBtn" disabled style="margin-top:8px">Send</button>
+        <div class="hint" id="sendHint"></div>
+      </div>
+    </section>
+
+    <section style="display:flex; flex-direction:column; min-width:0">
+      <div class="toolbar">
+        <span class="pill" id="chanPill">—</span>
+        <span class="count"><span id="rxCount">0</span> кадров · <button id="clearBtn" style="width:auto; padding:2px 10px">Очистить</button></span>
+      </div>
+      <div class="log" id="log" style="flex:1"></div>
+    </section>
+  </main>
+
+  <script>
+    const CHANNELS = {
+      telemetry: {
+        path: () => "/ws/telemetry",
+        hint: "Снимок и live-поток состояний живых бортов (list[NavSolution]).\nТолько приём; входящий текст — keepalive.",
+        send: false,
+      },
+      sim_drone: {
+        path: () => `/simulation/ws/${encodeURIComponent(droneId.value || "uav-1")}`,
+        hint: "Стрим одиночного полёта: кадры telemetry (каждый тик) + heatmap (~1/сек).\nВнимание: любой отправленный текст закрывает поток на стороне сервера.",
+        send: true,
+        drone: true,
+      },
+      sim_swarm: {
+        path: () => "/simulation/swarm/ws",
+        hint: "Агрегированный кадр роя (коалесинг всех бортов).\nОтправь {\"focus\": \"<drone_id>\"} — включит heatmap для выбранного борта.",
+        send: true,
+      },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const channel = $("channel"), droneId = $("droneId"), urlBox = $("url");
+    const connectBtn = $("connectBtn"), disconnectBtn = $("disconnectBtn"), sendBtn = $("sendBtn");
+    const dot = $("dot"), statusText = $("statusText"), chanHint = $("chanHint"), sendHint = $("sendHint");
+    const log = $("log"), rxCount = $("rxCount"), chanPill = $("chanPill"), payload = $("payload");
+    let ws = null, count = 0;
+
+    for (const key of Object.keys(CHANNELS)) {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = { telemetry: "WS /ws/telemetry", sim_drone: "WS /simulation/ws/{drone_id}", sim_swarm: "WS /simulation/swarm/ws" }[key];
+      channel.appendChild(opt);
+    }
+
+    function wsUrl() {
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      return `${proto}//${location.host}${CHANNELS[channel.value].path()}`;
+    }
+
+    function refresh() {
+      const c = CHANNELS[channel.value];
+      $("droneField").style.display = c.drone ? "block" : "none";
+      chanHint.textContent = c.hint;
+      urlBox.value = wsUrl();
+      chanPill.textContent = c.path();
+      sendHint.textContent = c.send ? "" : "Этот канал только на приём.";
+    }
+
+    function setConnected(on) {
+      dot.className = "dot " + (on ? "on" : "off");
+      statusText.textContent = on ? "подключено" : "отключено";
+      connectBtn.disabled = on;
+      disconnectBtn.disabled = !on;
+      sendBtn.disabled = !on || !CHANNELS[channel.value].send;
+      channel.disabled = on; droneId.disabled = on;
+    }
+
+    function add(cls, text, meta) {
+      const el = document.createElement("div");
+      el.className = "entry";
+      const head = document.createElement("div");
+      head.className = "meta";
+      const t = new Date().toLocaleTimeString();
+      head.textContent = `${t}${meta ? " · " + meta : ""}`;
+      const body = document.createElement("div");
+      body.className = cls;
+      body.textContent = text;
+      el.append(head, body);
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function pretty(raw) {
+      try { return JSON.stringify(JSON.parse(raw), null, 2); } catch { return raw; }
+    }
+
+    function connect() {
+      try { ws = new WebSocket(wsUrl()); }
+      catch (e) { add("e", String(e), "ошибка"); return; }
+      add("sys", wsUrl(), "connecting");
+      ws.onopen = () => { setConnected(true); add("sys", "соединение открыто", "open"); };
+      ws.onmessage = (ev) => { count++; rxCount.textContent = count; add("rx", pretty(ev.data), "← rx"); };
+      ws.onerror = () => add("e", "ошибка сокета", "error");
+      ws.onclose = (ev) => { setConnected(false); add("sys", `закрыто (code ${ev.code})`, "close"); ws = null; };
+    }
+
+    function disconnect() { if (ws) ws.close(); }
+
+    function send() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const data = payload.value;
+      ws.send(data);
+      add("tx", data, "→ tx");
+    }
+
+    channel.onchange = refresh;
+    droneId.oninput = refresh;
+    connectBtn.onclick = connect;
+    disconnectBtn.onclick = disconnect;
+    sendBtn.onclick = send;
+    $("clearBtn").onclick = () => { log.innerHTML = ""; count = 0; rxCount.textContent = 0; };
+
+    refresh();
+    setConnected(false);
+  </script>
+</body>
+</html>

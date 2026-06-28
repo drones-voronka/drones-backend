@@ -1,0 +1,116 @@
+/* Слои роя поверх Leaflet: divIcon рендерится в marker-pane вне CSS-модулей,
+   поэтому стили глобальные и без хэширования имён. */
+
+/* Сброс дефолтной белой подложки leaflet-div-icon. */
+.swarm-icon {
+  background: transparent;
+  border: 0;
+}
+
+/* Обёртка иконки борта: центрируем тело и кольцо. */
+.swarm-drone {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Спокойный бирюзово-зелёный — навигация по GNSS. */
+.swarm-drone--gnss {
+  color: #34d0b0;
+}
+
+/* Янтарно-красный — борт без GNSS, работает по TRN. */
+.swarm-drone--trn {
+  color: #f15c63;
+}
+
+/* Тело иконки поворачивается по курсу (transform задаётся инлайн). */
+.swarm-drone__body {
+  display: flex;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  transform-origin: 50% 50%;
+}
+
+/* Пульсирующее кольцо — индикатор потери GNSS. */
+.swarm-drone__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 2px solid #f15c63;
+  animation: swarm-pulse 1.4s ease-out infinite;
+}
+
+@keyframes swarm-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Маркеры старта (A) и цели (B). */
+.swarm-ab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d1014;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.swarm-ab--start {
+  background: #cfe3ff;
+  border: 1.5px solid #f4f7fa;
+}
+
+.swarm-ab--goal {
+  background: #ffd166;
+  border: 1.5px solid #f4f7fa;
+}
+
+/* Плановый A*-маршрут: пунктир поверх рельефа, без перехвата кликов. */
+.swarm-plan-path {
+  pointer-events: none;
+}
+
+/* Постоянная подпись борта (permanent tooltip): id и ошибка при TRN. */
+.swarm-label.leaflet-tooltip {
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #f4f7fa;
+  background: rgba(13, 16, 20, 0.82);
+  border-radius: 5px;
+  white-space: nowrap;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Убираем дефолтную стрелку leaflet-tooltip. */
+.swarm-label.leaflet-tooltip::before {
+  display: none;
+}
+
+/* Акцент рамки по статусу навигации. */
+.swarm-label--gnss.leaflet-tooltip {
+  border: 1px solid rgba(52, 208, 176, 0.7);
+}
+
+.swarm-label--trn.leaflet-tooltip {
+  border: 1px solid rgba(241, 92, 99, 0.85);
+}

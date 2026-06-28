@@ -1,0 +1,57 @@
+// Design tokens — synced with the Figma "hackoton-26-28" design system.
+// Injected into every .scss module via vite `additionalData`.
+
+// ─── Surfaces (darkest → lightest) ──────────────────────────────
+$color-bg: #101216; // app background
+$color-surface: #15191f; // top bar / header
+$color-surface-raised: #1b2027; // cards / panels
+$color-surface-sunken: #181c23; // inset blocks inside cards
+$color-surface-control: #202731; // secondary buttons / controls
+
+$color-border: #303944;
+
+// ─── Text ───────────────────────────────────────────────────────
+$color-text: #f4f7fa;
+$color-text-muted: #919fae;
+$color-text-inverse: #181c23; // text on accent surfaces
+
+// ─── Accent / status ────────────────────────────────────────────
+$color-primary: #00a9d6;
+$color-primary-hover: #18c0e5;
+$color-focus: #18c0e5;
+$color-link: #3a9fe0;
+$color-danger: #ff5c5c;
+$color-success: #2dd07f;
+$color-warning: #f2b53d;
+$color-info: #4a9eff;
+
+// ─── Spacing ────────────────────────────────────────────────────
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 32px;
+
+// ─── Radius ─────────────────────────────────────────────────────
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-pill: 999px;
+
+// ─── Layout ─────────────────────────────────────────────────────
+$header-height: 60px;
+
+// ─── Typography ─────────────────────────────────────────────────
+$font-display: 'Unbounded', system-ui, sans-serif;
+$font-body:
+  'Inter',
+  'SF Pro Display',
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  Roboto,
+  system-ui,
+  sans-serif;
+// Tabular figures for KPI values, telemetry and table cells.
+$font-mono: 'Consolas', 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;

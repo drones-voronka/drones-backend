@@ -1,0 +1,58 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-lg;
+  width: 100%;
+  max-width: 488px;
+  padding: $space-lg;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  background-color: $color-surface-raised;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.brand {
+  margin-bottom: $space-xs;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  width: 100%;
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid $color-text;
+  border-radius: $radius-pill;
+  color: $color-text;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: $color-text;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: $color-text-muted;
+}

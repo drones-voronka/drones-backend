@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.codegraph/
+.pytest_cache/
+.superpowers/
+
+# Большие DEM-растры — не в репозиторий
+data/dem/raw/
+*.tif
+*.tiff
+data/samples/
+docs/Video.rar

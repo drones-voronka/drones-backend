@@ -1,0 +1,14 @@
+// Внешний контейнер: карта заполняет блок, дети рендерятся поверх.
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// Leaflet-карта на всю площадь, тёмный фон под рельефом.
+.map {
+  width: 100%;
+  height: 100%;
+  background-color: #0d1014;
+  border-radius: inherit;
+}

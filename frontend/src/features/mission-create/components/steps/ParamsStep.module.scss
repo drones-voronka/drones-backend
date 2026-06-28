@@ -1,0 +1,208 @@
+// ─── Numeric inputs ─────────────────────────────────────
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background-color: #1d242c;
+  border: 0.8px solid #354150;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: #f4f7fa;
+    font-family: $font-mono;
+    font-size: 14px;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.unit {
+  font-size: 12px;
+  color: #8c9aab;
+  white-space: nowrap;
+}
+
+// ─── Navigation radios ──────────────────────────────────
+.groupLabel {
+  font-size: 11px;
+  color: #8c9aab;
+}
+
+.radios {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0.8px solid #27313c;
+  background-color: #1d242c;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #354150;
+  }
+}
+
+.radioActive {
+  border-color: #18c0e5;
+  background-color: rgba(0, 169, 214, 0.08);
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.6px solid #354150;
+  background-color: #15191f;
+  color: #0d1014;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dotActive {
+  border-color: #18c0e5;
+  background-color: #18c0e5;
+}
+
+.radioBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.radioTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4f7fa;
+}
+
+.radioDesc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #8c9aab;
+}
+
+// ─── Toggles ────────────────────────────────────────────
+.toggles {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.8px solid #21282f;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.toggleLabel {
+  font-size: 13px;
+  color: #c6cfd9;
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: #354150;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #f4f7fa;
+    transition: transform 0.15s ease;
+  }
+
+  &:checked {
+    background-color: #00a9d6;
+  }
+
+  &:checked::after {
+    transform: translateX(16px);
+  }
+}
+
+// ─── Execution forecast ─────────────────────────────────
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #27313c;
+}
+
+.forecastCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background-color: #1b212a;
+}
+
+.forecastLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #8c9aab;
+}
+
+.forecastValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f7fa;
+}

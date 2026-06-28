@@ -1,0 +1,135 @@
+.row {
+  display: grid;
+  grid-template-columns:
+    minmax(120px, 1.2fr) 100px 140px 80px 120px 100px minmax(130px, 1.2fr)
+    120px 100px 120px 90px 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 0.8px solid #27313c;
+  cursor: pointer;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background-color: #1b222a;
+  }
+}
+
+.selected {
+  background-color: #1b222a;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #aebbc9;
+}
+
+.cell {
+  font-size: 14px;
+  color: #aebbc9;
+}
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.batteryIcon {
+  color: #8c9aab;
+}
+
+.batteryValue {
+  font-family: $font-mono;
+  font-size: 13px;
+}
+
+.batteryHigh {
+  color: #2fc98b;
+}
+
+.batteryMedium {
+  color: #2fc98b;
+}
+
+.batteryLow {
+  color: #f2b84b;
+}
+
+.mission {
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #4cd8f4;
+}
+
+.wear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wearBar {
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.wearValue {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: #8c9aab;
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: 13px;
+  color: #aebbc9;
+}
+
+.muted {
+  font-size: 14px;
+  color: #8c9aab;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.open {
+  border: 0;
+  background: transparent;
+  color: #aebbc9;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 12px;
+  height: 32px;
+
+  &:hover {
+    color: #f4f7fa;
+  }
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8c9aab;
+  cursor: pointer;
+
+  &:hover {
+    color: #f4f7fa;
+    background-color: #232b34;
+  }
+}

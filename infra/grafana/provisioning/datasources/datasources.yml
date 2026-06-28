@@ -1,0 +1,23 @@
+# Источники данных подключаются автоматически при старте Grafana.
+apiVersion: 1
+
+# Удаляем прежние одноимённые (на случай смены uid на уже провижиненном томе).
+deleteDatasources:
+  - name: Prometheus
+    orgId: 1
+  - name: Loki
+    orgId: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+
+  - name: Loki
+    type: loki
+    uid: loki
+    access: proxy
+    url: http://loki:3100

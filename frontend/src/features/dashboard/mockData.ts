@@ -1,0 +1,230 @@
+import { ROUTES } from '@/constants';
+import type {
+  ActionLogEntry,
+  DroneTelemetry,
+  FleetHealth,
+  Incident,
+  IncidentRow,
+  KpiStat,
+  Mission,
+} from './types';
+
+export const KPI_STATS: KpiStat[] = [
+  {
+    id: 'active-missions',
+    label: 'Активные миссии',
+    value: '12',
+    caption: 'Выполняются прямо сейчас',
+    action: { label: 'Перейти ко всем миссиям', to: ROUTES.MISSIONS },
+    tone: 'normal',
+    icon: 'mission',
+  },
+  {
+    id: 'drones-airborne',
+    label: 'Дроны в воздухе',
+    value: '28',
+    caption: 'Из 64 аппаратов',
+    action: { label: 'Открыть парк', to: ROUTES.DRONES },
+    tone: 'normal',
+    icon: 'drone',
+  },
+  {
+    id: 'signal-lost',
+    label: 'Потеря связи',
+    value: '2',
+    caption: 'Требуют внимания',
+    action: { label: 'Проблемные аппараты', to: ROUTES.MISSIONS },
+    tone: 'critical',
+    icon: 'signal-lost',
+  },
+  {
+    id: 'nav-confidence',
+    label: 'Навигационная уверенность',
+    value: '87%',
+    caption: 'Среднее значение активных миссий',
+    action: { label: 'Подробнее', to: ROUTES.MISSIONS },
+    tone: 'warning',
+    icon: 'navigation',
+    progress: 87,
+  },
+];
+
+export const ACTIVE_DRONE: DroneTelemetry = {
+  id: 'DR-024',
+  name: 'DR-024 Falcon',
+  missionTitle: 'Доставка в метеостанцию №7',
+  state: { label: 'В полёте', tone: 'normal' },
+  eta: 'ETA 14 мин',
+  battery: 68,
+  altitude: 124,
+  speed: 43,
+  link: 'Стабильная',
+  navigation: 'Гибрид',
+  confidence: 91,
+  alert: { label: 'GNSS потерян · Terrain активна · 91%', tone: 'warning' },
+};
+
+export const INCIDENTS: Incident[] = [
+  {
+    id: 'inc-1',
+    code: 'DR-018',
+    title: 'Потеря связи',
+    meta: '7 минут назад · сектор B-14',
+    severity: 'critical',
+    secondaryAction: 'На карте',
+  },
+  {
+    id: 'inc-2',
+    code: 'DR-031',
+    title: 'Низкая навигационная уверенность',
+    meta: '12 минут назад · GNSS confidence 48%',
+    severity: 'warning',
+    secondaryAction: 'Трансляция',
+  },
+  {
+    id: 'inc-3',
+    code: 'DR-009',
+    title: 'Низкий заряд аккумулятора',
+    meta: '18 минут назад · заряд 19%',
+    severity: 'warning',
+    secondaryAction: 'Трансляция',
+  },
+  {
+    id: 'inc-4',
+    code: 'M-284',
+    title: 'Отклонение от планового маршрута',
+    meta: '24 минуты назад',
+    severity: 'info',
+    secondaryAction: 'На карте',
+  },
+  {
+    id: 'inc-5',
+    code: 'M-284',
+    title: 'Отклонение от планового маршрута',
+    meta: '24 минуты назад',
+    severity: 'info',
+    secondaryAction: 'На карте',
+  },
+];
+
+/** Full incident list shown in the expanded "Все инциденты" view. */
+export const ALL_INCIDENTS: IncidentRow[] = [
+  {
+    id: 'all-inc-1',
+    title: 'Потеря связи',
+    priority: 'critical',
+    status: 'open',
+    mission: 'M-271',
+    drone: 'DR-018 Falcon',
+    time: '7 минут назад',
+    navigation: 'Связь недоступна',
+    responsible: 'Алексей Орлов',
+  },
+  {
+    id: 'all-inc-2',
+    title: 'GNSS confidence ниже порога',
+    priority: 'high',
+    status: 'in-progress',
+    mission: 'M-279',
+    drone: 'DR-031 Hawk',
+    time: '12 минут назад',
+    navigation: 'Terrain Navigation активен, confidence 48%',
+    responsible: 'Мария Волкова',
+  },
+  {
+    id: 'all-inc-3',
+    title: 'Низкий заряд',
+    priority: 'medium',
+    status: 'open',
+    mission: 'M-263',
+    drone: 'DR-009',
+    time: '18 минут назад',
+    navigation: 'Связь недоступна',
+    responsible: 'Илья Сергеев',
+  },
+  {
+    id: 'all-inc-4',
+    title: 'Отклонение от маршрута',
+    priority: 'medium',
+    status: 'resolved',
+    mission: 'M-284',
+    drone: 'DR-024',
+    time: '24 минуты назад',
+    navigation: 'Terrain Navigation активен, confidence 48%',
+    responsible: 'Алексей Орлов',
+  },
+];
+
+export const ACTIVE_MISSIONS: Mission[] = [
+  {
+    id: 'm-284',
+    code: 'M-284',
+    title: 'Доставка в метеостанцию №7',
+    type: 'Доставка',
+    status: 'in-progress',
+    progress: 68,
+    eta: '14 мин',
+  },
+  {
+    id: 'm-279',
+    code: 'M-279',
+    title: 'Геологоразведка, сектор C',
+    type: 'Инспекция',
+    status: 'warning',
+    progress: 42,
+    eta: '31 мин',
+  },
+  {
+    id: 'm-271',
+    code: 'M-271',
+    title: 'Доставка медикаментов',
+    type: 'Экстренная доставка',
+    status: 'incident',
+    progress: 74,
+    eta: null,
+  },
+  {
+    id: 'm-271-b',
+    code: 'M-271',
+    title: 'Доставка медикаментов',
+    type: 'Экстренная доставка',
+    status: 'incident',
+    progress: 74,
+    eta: null,
+  },
+];
+
+export const FLEET_HEALTH: FleetHealth = {
+  total: 64,
+  ready: 48,
+  maintenance: 7,
+  inactive: 9,
+  averageCharge: 76,
+};
+
+export const ACTION_LOG: ActionLogEntry[] = [
+  {
+    id: 'log-1',
+    time: '14:32',
+    operator: 'Алексей Орлов',
+    action: 'Подтвердил запуск миссии',
+    target: 'M-284',
+    status: { label: 'Успешно', tone: 'normal' },
+  },
+  {
+    id: 'log-2',
+    time: '14:28',
+    operator: 'Система',
+    action: 'Зафиксирована потеря связи',
+    target: 'DR-018',
+    status: { label: 'Требует внимания', tone: 'critical' },
+  },
+  {
+    id: 'log-3',
+    time: '14:21',
+    operator: 'Мария Волкова',
+    action: 'Изменила маршрут',
+    target: 'M-279',
+    status: { label: 'Успешно', tone: 'normal' },
+  },
+];

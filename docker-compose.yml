@@ -1,0 +1,320 @@
+# «Полёт вслепую» — наземная станция управления (GCS) без MAVLink
+# Вся инфраструктура на одном сервере, в одной docker-сети.
+# Сервисы общаются между собой по именам контейнеров (DNS docker-сети),
+# наружу пробрасываются только UI/отладочные порты.
+
+name: bespilotki
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Единая сеть. Все сервисы в ней → обращаются друг к другу по service name:
+#   postgres:5432, redis:6379, rabbitmq:5672, qdrant:6333, loki:3100 и т.д.
+# ─────────────────────────────────────────────────────────────────────────────
+networks:
+  bespilotki_net:
+    name: bespilotki_net
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  qdrant_data:
+  prometheus_data:
+  grafana_data:
+  loki_data:
+  seaweed_data:
+  recordings_data:
+
+# Якорь: всё, что должно логироваться в Loki через promtail, наследует
+# единый набор меток и попадает в общую сеть.
+x-common: &common
+  networks:
+    - bespilotki_net
+  restart: unless-stopped
+
+services:
+  # ───────────────────────────── Прикладной слой ────────────────────────────
+  app:
+    <<: *common
+    build:
+      context: ./services/app
+    container_name: app
+    environment:
+      # Модули подключаются каждый своей ролью (см. services/app/app/core/db.py),
+      # поэтому тут только адрес/имя базы, без суперпользователя.
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-bespilotki}
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bespilotki}:${RABBITMQ_PASSWORD:-bespilotki}@rabbitmq:5672/
+      QDRANT_URL: http://qdrant:6333
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:18333}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-bespilotki}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-bespilotki}
+      MEDIA_BUCKET_RECORDINGS: media-recordings
+      MEDIA_BUCKET_SNAPSHOTS: media-snapshots
+      MEDIA_INTERNAL_SECRET: ${MEDIA_INTERNAL_SECRET:-media-internal-secret}
+      MEDIAMTX_API_URL: http://mediamtx:9997
+      MEDIAMTX_WHEP_BASE: ${MEDIAMTX_WHEP_BASE:-http://localhost:18889}
+      MEDIAMTX_HLS_BASE: ${MEDIAMTX_HLS_BASE:-http://localhost:18888}
+    volumes:
+      - ./data:/app/data:ro
+    ports:
+      - "8000:8000"          # REST + WebSocket телеметрии в браузер
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      seaweedfs:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8000/health').status==200 else sys.exit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Go-шлюз приёма телеметрии от роя (массовая конкурентность). Граница с Python — RabbitMQ.
+  ingestion:
+    <<: *common
+    build:
+      context: ./services/ingestion
+    container_name: ingestion
+    environment:
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bespilotki}:${RABBITMQ_PASSWORD:-bespilotki}@rabbitmq:5672/
+    ports:
+      - "18080:8080"         # дроны: ws://host:18080/ws (8080-8082 на хосте заняты локальным редактором)
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    <<: *common
+    build:
+      context: ./services/worker
+    container_name: worker
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-bespilotki}:${POSTGRES_PASSWORD:-bespilotki}@postgres:5432/${POSTGRES_DB:-bespilotki}
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bespilotki}:${RABBITMQ_PASSWORD:-bespilotki}@rabbitmq:5672/
+      QDRANT_URL: http://qdrant:6333
+      METRICS_PORT: "9100"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+  # Мост MAVLink ↔ внутренний контракт (телеметрия → ingestion /ws, команды ← RabbitMQ)
+  # mavsdk_server запускается автоматически внутри контейнера (bundled, MAVSDK-Python)
+  mavlink-bridge:
+    <<: *common
+    build:
+      context: ./services/mavlink-bridge
+    container_name: mavlink-bridge
+    environment:
+      MAVLINK_SYSTEM_ADDRESS: "udpin://0.0.0.0:14540"
+      INGESTION_WS_URL: ws://ingestion:8080/ws
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bespilotki}:${RABBITMQ_PASSWORD:-bespilotki}@rabbitmq:5672/
+      COMMANDS_QUEUE: commands.mavlink
+      GNSS_MIN_FIX: "3"
+      GNSS_MIN_SATELLITES: "6"
+      MAVLINK_BOARDS: "1@udpin://0.0.0.0:14540"
+      MAVSDK_SERVER_BASE_PORT: "50051"
+      METRICS_PORT: "9100"
+    ports:
+      - "14540:14540/udp"
+    depends_on:
+      - ingestion
+      - rabbitmq
+
+  # Симулятор роя: поток телеметрии в ingestion (IRL-демо конвейера)
+  simulator:
+    <<: *common
+    build:
+      context: ./services/simulator
+    container_name: simulator
+    environment:
+      INGESTION_WS_URL: ws://ingestion:8080/ws
+      FLEET_SIZE: "12"
+      TICK_HZ: "2"
+      GNSS_LOSS_START: "15"
+      GNSS_LOSS_END: "35"
+      RTSP_BASE: rtsp://mediamtx:8554
+      RTSP_SAMPLES_DIR: /samples
+    volumes:
+      - ./data/samples:/samples
+      - ./docs:/videos:ro
+    depends_on:
+      ingestion:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      mediamtx:
+        condition: service_started
+
+  # ─────────────────────────────── Хранилища ────────────────────────────────
+  postgres:
+    <<: *common
+    image: postgis/postgis:16-3.4        # PostGIS на случай гео-запросов по DEM/маршрутам
+    container_name: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bespilotki}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bespilotki}
+      POSTGRES_DB: ${POSTGRES_DB:-bespilotki}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro  # схемы + роли (только на свежем томе)
+    ports:
+      - "5433:5432"          # debug-доступ (DBeaver); 5433 на хосте — 5432 занят другой БД. В проде убрать.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bespilotki} -d ${POSTGRES_DB:-bespilotki}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    <<: *common
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bespilotki}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bespilotki}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"          # AMQP
+      - "15672:15672"        # Management UI
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    <<: *common
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    volumes:
+      - qdrant_data:/qdrant/storage
+    ports:
+      - "6333:6333"          # REST + встроенный Dashboard (/dashboard)
+      - "6334:6334"          # gRPC
+
+  # S3-совместимый архив медиа (записи/снапшоты)
+  seaweedfs:
+    <<: *common
+    image: chrislusf/seaweedfs:3.71
+    container_name: seaweedfs
+    command: "server -dir=/data -s3 -s3.config=/etc/seaweed/s3.json -ip.bind=0.0.0.0"
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-bespilotki}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-bespilotki}
+    volumes:
+      - seaweed_data:/data
+      - ./infra/seaweedfs/s3.json:/etc/seaweed/s3.json:ro
+    ports:
+      - "18333:8333"         # S3 API (debug-доступ с хоста)
+
+  # Медиа-сервер: RTSP-вход → WebRTC/HLS, запись сегментов
+  mediamtx:
+    <<: *common
+    build:
+      context: .
+      dockerfile: infra/mediamtx/Dockerfile
+    container_name: mediamtx
+    environment:
+      MEDIA_INTERNAL_SECRET: ${MEDIA_INTERNAL_SECRET:-media-internal-secret}
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-bespilotki}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-bespilotki}
+      MEDIA_BUCKET_RECORDINGS: media-recordings
+      APP_INTERNAL_URL: http://app:8000
+      MEDIA_DEFAULT_ORG: ${MEDIA_DEFAULT_ORG:-org-iidea}
+      MEDIA_DEFAULT_TEAM: ${MEDIA_DEFAULT_TEAM:-team-iidea}
+    volumes:
+      - ./infra/mediamtx/mediamtx.yml:/mediamtx.yml:ro
+      - ./services/media-uploader:/uploader:ro
+      - recordings_data:/recordings
+    ports:
+      - "8554:8554"          # RTSP-вход с бортов
+      - "18889:8889"         # WebRTC/WHEP в браузер
+      - "18888:8888"         # HLS в браузер
+    depends_on:
+      - app
+      - seaweedfs
+
+  # ──────────────────────────── Наблюдаемость ───────────────────────────────
+  prometheus:
+    <<: *common
+    image: prom/prometheus:latest
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    <<: *common
+    image: grafana/grafana:latest
+    container_name: grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Datasources и дашборды подхватываются провижинингом при старте — руками настраивать не нужно.
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+      - loki
+
+  loki:
+    <<: *common
+    image: grafana/loki:2.9.8
+    container_name: loki
+    command: ["-config.file=/etc/loki/loki-config.yml"]
+    volumes:
+      - ./infra/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki_data:/loki
+    ports:
+      - "3100:3100"
+
+  promtail:
+    <<: *common
+    image: grafana/promtail:2.9.8
+    container_name: promtail
+    command: ["-config.file=/etc/promtail/promtail-config.yml"]
+    volumes:
+      - ./infra/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - loki

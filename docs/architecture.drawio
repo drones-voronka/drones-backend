@@ -1,0 +1,441 @@
+<mxfile host="app.diagrams.net" agent="claude-code" pages="2">
+  <diagram name="Backend архитектура" id="bespilotki-arch">
+    <mxGraphModel dx="1492" dy="1851" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1840" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontFamily=Comic Sans MS;fontColor=#1F2933;" value="BACKEND АРХИТЕКТУРА" vertex="1">
+          <mxGeometry height="46" width="1200" x="43" y="-66" as="geometry" />
+        </mxCell>
+        <mxCell id="title_line" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#E8505B;strokeWidth=3;sketch=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="47" y="-14" as="sourcePoint" />
+            <mxPoint x="760" y="-14" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="drones" parent="1" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#1F2933;fontSize=12;" value="Рой БПЛА&#xa;(борта PX4/ArduPilot)" vertex="1">
+          <mxGeometry height="70" width="160" x="34" y="-3" as="geometry" />
+        </mxCell>
+        <mxCell id="mbridge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E6F4EA;strokeColor=#2E7D32;fontSize=11;" value="mavlink-bridge (Python)&#xa;MAVLink ↔ JSON-контракт&#xa;bundled MAVSDK gRPC :50051+i&#xa;маршрутизация по aircraft_id" vertex="1">
+          <mxGeometry height="95" width="205" x="20" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="sim" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#6B7280;fontSize=11;dashed=1;" value="simulator&#xa;демо-поток роя (FLEET_SIZE, TICK_HZ)" vertex="1">
+          <mxGeometry height="56" width="190" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#1F2933;fontSize=13;" value="Frontend&#xa;операторская&#xa;панель" vertex="1">
+          <mxGeometry height="80" width="160" x="40" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="orgadmin" parent="1" style="ellipse;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#8E44AD;fontSize=12;" value="Организация / Админ&#xa;вендора (выдача лицензий)" vertex="1">
+          <mxGeometry height="80" width="200" x="9" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="ingestion" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E6F4EA;strokeColor=#2E7D32;fontSize=12;" value="ingestion (Go) :8080&#xa;WS-приём роя&#xa;горутина / коннект&#xa;publish в шину&#xa;без БД и логики" vertex="1">
+          <mxGeometry height="105" width="185" x="305" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="rabbit" parent="1" style="rhombus;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFE0B2;strokeColor=#FF6600;fontSize=14;fontStyle=1;" value="RabbitMQ :5672&#xa;шина задач&#xa;(durable)" vertex="1">
+          <mxGeometry height="150" width="185" x="575" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=11;fontStyle=1;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8;" value="worker — Сервис предсказания координат :9100&#xa;&#xa;1. приём telemetry.raw&#xa;2. валидация · очистка&#xa;3. предобработка (ENU)&#xa;4. гео-привязка (DEM / якоря)&#xa;5. ML-инференс + EKF-fusion&#xa;6. контроль аномалий&#xa;→ публикует telemetry.solved&#xa;&#xa;детали → стр. «Сервис предсказания координат»" vertex="1">
+          <mxGeometry height="215" width="275" x="855" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#2E7D32;fontSize=13;fontStyle=1;" value="app (FastAPI) :8000&#xa;МОДУЛЬНЫЙ МОНОЛИТ&#xa;публичные REST-ручки&#xa;+ WS телеметрии&#xa;+ middleware-гейт лицензии" vertex="1">
+          <mxGeometry height="135" width="235" x="305" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="mods_title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontFamily=Comic Sans MS;fontColor=#B8860B;" value="МОДУЛИ app — домены (in-process, Python import)" vertex="1">
+          <mxGeometry height="24" width="320" x="855" y="362" as="geometry" />
+        </mxCell>
+        <mxCell id="m_fleet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="fleet — реестр БПЛА · схема fleet" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="m_catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="catalog — allowlist моделей · схема catalog" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="426" as="geometry" />
+        </mxCell>
+        <mxCell id="m_nav" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF3E0;strokeColor=#FF6600;fontSize=11;fontStyle=1;align=left;spacingLeft=8;" value="navigation — ядро TRN + DEM (stateless)" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="m_routes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="routes — маршруты / реплей · схема routes" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="498" as="geometry" />
+        </mxCell>
+        <mxCell id="m_coord" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="coordination — задачи роя (in-memory)" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="m_cmd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="commands — команды оператора · схема commands" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="m_tel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="telemetry — WS-поток в браузер" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="m_org" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="org — персонал/парки/группы · схема org · X-Access-Key" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="m_weather" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#B8860B;fontSize=11;align=left;spacingLeft=8;" value="weather — погода по координатам (stateless)" vertex="1">
+          <mxGeometry height="32" width="255" x="855" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="postgres" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E3F0FB;strokeColor=#336791;fontSize=12;" value="PostgreSQL :5432&#xa;+ PostGIS&#xa;схема-на-модуль&#xa;изоляция login-ролями" vertex="1">
+          <mxGeometry height="120" width="180" x="1285" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="qdrant" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#F3E8FD;strokeColor=#7C3AED;fontSize=12;" value="Qdrant :6333/:6334&#xa;terrain_fingerprints&#xa;вектор 64 · cosine&#xa;ANN-релокализация" vertex="1">
+          <mxGeometry height="120" width="180" x="1345" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FDE7E5;strokeColor=#D82C20;fontSize=12;" value="Redis :6379&#xa;nav:state TTL 30s&#xa;weather TTL 600s" vertex="1">
+          <mxGeometry height="110" width="170" x="1647" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="dem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF8E1;strokeColor=#B8860B;fontSize=11;" value=".tif DEM (GeoTIFF)&#xa;PyGMTSAR / insar.dev&#xa;(или синтетика)" vertex="1">
+          <mxGeometry height="76" width="180" x="1647" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="owm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#6B7280;fontSize=11;" value="OpenWeatherMap&#xa;внешний API&#xa;(demo-fallback)" vertex="1">
+          <mxGeometry height="70" width="180" x="1642" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="lic_title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontFamily=Comic Sans MS;fontColor=#8E44AD;" value="Контур онлайн-лицензирования (вендор)" vertex="1">
+          <mxGeometry height="22" width="320" x="40" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="licensing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#F5EEF8;strokeColor=#8E44AD;fontSize=11;" value="licensing (FastAPI) :8100&#xa;POST /activate · /admin/licenses&#xa;подпись Ed25519 (EdDSA JWT)&#xa;ключ keys/private.pem" vertex="1">
+          <mxGeometry height="100" width="245" x="40" y="828" as="geometry" />
+        </mxCell>
+        <mxCell id="lic_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#F5EEF8;strokeColor=#8E44AD;fontSize=11;" value="SQLite&#xa;license&#xa;(key, status)" vertex="1">
+          <mxGeometry height="85" width="120" x="367" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="obs_title" parent="1" style="text;html=1;align=left;fontSize=14;fontStyle=1;fontFamily=Comic Sans MS;fontColor=#1565C0;" value="Наблюдаемость" vertex="1">
+          <mxGeometry height="26" width="200" x="588" y="796" as="geometry" />
+        </mxCell>
+        <mxCell id="prometheus" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF0E8;strokeColor=#E6522C;fontSize=11;" value="Prometheus :9090&#xa;scrape: app:8000, worker:9100,&#xa;mavlink-bridge:9100, rabbitmq:15692" vertex="1">
+          <mxGeometry height="64" width="210" x="595" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="grafana" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF6E8;strokeColor=#F46800;fontSize=12;" value="Grafana :3000&#xa;дашборды / алерты" vertex="1">
+          <mxGeometry height="64" width="160" x="890" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="loki" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#EFF3E8;strokeColor=#7A9E2E;fontSize=12;" value="Loki :3100&#xa;логи" vertex="1">
+          <mxGeometry height="64" width="150" x="1152" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="promtail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#EFF3E8;strokeColor=#7A9E2E;fontSize=11;" value="Promtail&#xa;логи контейнеров&#xa;(docker.sock)" vertex="1">
+          <mxGeometry height="64" width="160" x="1404" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="ann_net" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#1565C0;" value="Все сервисы упакованы в Docker и общаются по DNS сети bespilotki_net. Наружу проброшены только UI/debug-порты (app:8000, ingestion:18080, RabbitMQ UI:15672, Qdrant:6333, Grafana:3000). Граница Go↔Python проходит через RabbitMQ." vertex="1">
+          <mxGeometry height="100" width="300" x="40" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="ann_bus" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#FF6600;" value="Очереди (durable, persistent): telemetry.raw (ingestion → worker), telemetry.solved (worker → app, план), commands.mavlink (commands → mavlink-bridge)." vertex="1">
+          <mxGeometry height="84" width="290" x="40" y="976" as="geometry" />
+        </mxCell>
+        <mxCell id="ann_pg" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#336791;" value="Одна БД bespilotki: отдельная схема на модуль, у каждого своя login-роль (fleet_role, catalog_role, routes_role, commands_role, org_role). Изоляция движком БД, не договорённость. Cross-schema FK запрещены — ссылки по aircraft_id." vertex="1">
+          <mxGeometry height="100" width="300" x="40" y="996" as="geometry" />
+        </mxCell>
+        <mxCell id="ann_lic" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#8E44AD;" value="Лицензия: app раз в час дёргает POST /activate {key}, получает подписанный JWT, локально верифицирует публичным ключом (LICENSE_PUBLIC_KEY) и держит grace до exp (3 дня). Сервер недоступен → работает по старому токену; истёк → middleware-гейт 403. Гейт включается LICENSE_ENABLED." vertex="1">
+          <mxGeometry height="110" width="320" x="40" y="1018" as="geometry" />
+        </mxCell>
+        <mxCell id="ann_grpc" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#6B7280;" value="Точечный пунктир — gRPC (план, решение #9): синхронные control/compute-границы app→worker (Relocalize / Estimate) и app→ingestion (ListConnected / Disconnect). Боевой stateful-фильтр остаётся на стриме telemetry.raw." vertex="1">
+          <mxGeometry height="110" width="320" x="40" y="1041" as="geometry" />
+        </mxCell>
+        <mxCell id="e_drone_bridge" edge="1" parent="1" source="drones" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#2E7D32;endArrow=classic;fontColor=#2E7D32;fontSize=11;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" target="mbridge" value="телеметрия&#xa;MAVLink UDP :14540">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="67" y="65" />
+              <mxPoint x="67" y="156" />
+              <mxPoint x="92" y="156" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bridge_ing" edge="1" parent="1" source="mbridge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#2E7D32;endArrow=classic;fontColor=#2E7D32;fontSize=11;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" target="ingestion" value="WS /ws :8080">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sim_ing" edge="1" parent="1" source="sim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#6B7280;endArrow=classic;dashed=1;fontColor=#6B7280;fontSize=11;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.9;entryDx=0;entryDy=0;" target="ingestion" value="демо WS /ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ing_rabbit" edge="1" parent="1" source="ingestion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;fontColor=#FF6600;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rabbit" value="publish telemetry.raw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rabbit_worker" edge="1" parent="1" source="rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;fontColor=#FF6600;fontSize=11;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="worker" value="consume telemetry.raw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_worker_rabbit" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;dashed=1;fontColor=#FF6600;fontSize=11;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="rabbit" value="publish telemetry.solved (план)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rabbit_app" edge="1" parent="1" source="rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;dashed=1;fontColor=#FF6600;fontSize=11;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" target="app" value="consume solved → telemetry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_worker_pg" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#336791;endArrow=classic;dashed=1;fontColor=#336791;fontSize=10;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="postgres" value="результат (план)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_rabbit_cmd" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;fontColor=#FF6600;fontSize=11;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="rabbit" value="publish commands.mavlink">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="481" y="342" />
+              <mxPoint x="641" y="342" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rabbit_bridge_cmd" edge="1" parent="1" source="rabbit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;fontColor=#FF6600;fontSize=11;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" target="mbridge" value="consume commands.mavlink">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="668" y="45" />
+              <mxPoint x="255" y="45" />
+              <mxPoint x="255" y="194" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bridge_drone_cmd" edge="1" parent="1" source="mbridge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#2E7D32;endArrow=classic;dashed=1;fontColor=#2E7D32;fontSize=11;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" target="drones" value="команда → борт (MAVSDK)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="164" y="153" />
+              <mxPoint x="182" y="153" />
+              <mxPoint x="182" y="65" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_front_app" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#2E7D32;startArrow=classic;endArrow=classic;fontColor=#2E7D32;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="app" value="REST :8000&#xa;+ WS /ws/telemetry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_mods" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#B8860B;endArrow=none;dashed=1;fontColor=#B8860B;fontSize=11;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mods_title" value="in-process модули">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="613" y="472" />
+              <mxPoint x="613" y="374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fleet_catalog" edge="1" parent="1" source="m_fleet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#B8860B;endArrow=classic;fontColor=#B8860B;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="m_catalog" value="is_supported()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="812" y="406" />
+              <mxPoint x="812" y="442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_org_catalog" edge="1" parent="1" source="m_org" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#B8860B;endArrow=classic;fontColor=#B8860B;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" target="m_catalog" value="is_supported()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="828" y="658" />
+              <mxPoint x="828" y="452" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pg" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#336791;endArrow=classic;startArrow=classic;fontColor=#336791;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="SQL :5432 — каждый модуль своей ролью">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1155" y="442" />
+              <mxPoint x="1155" y="40" />
+            </Array>
+            <mxPoint x="1102" y="441.9999999999998" as="sourcePoint" />
+            <mxPoint x="1277" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_nav_qdrant" edge="1" parent="1" source="m_nav" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#7C3AED;endArrow=classic;startArrow=classic;fontColor=#7C3AED;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="qdrant" value="ANN relocalize :6333">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1337" y="342" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_nav_redis" edge="1" parent="1" source="m_nav" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#D82C20;endArrow=classic;fontColor=#D82C20;fontSize=10;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" target="redis" value="nav:state:{id}">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="461" />
+              <mxPoint x="1647" y="461" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_weather_redis" edge="1" parent="1" source="m_weather" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#D82C20;endArrow=classic;fontColor=#D82C20;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="redis" value="weather:{lat}:{lon}">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1585" y="694" />
+              <mxPoint x="1585" y="555" />
+              <mxPoint x="1727" y="555" />
+              <mxPoint x="1727" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dem_nav" edge="1" parent="1" source="dem" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#B8860B;endArrow=classic;fontColor=#B8860B;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="m_nav" value="GeoTIFF → TerrainIndex.build">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_weather_owm" edge="1" parent="1" source="m_weather" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#6B7280;endArrow=classic;fontColor=#6B7280;fontSize=10;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="owm" value="HTTP GET">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_worker_qdrant" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#7C3AED;endArrow=classic;dashed=1;dashPattern=1 4;fontSize=10;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="qdrant" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_grpc_worker" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#6B7280;endArrow=classic;dashed=1;dashPattern=1 4;fontColor=#6B7280;fontSize=10;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.95;entryDx=0;entryDy=0;" target="worker" value="gRPC (план): Relocalize / Estimate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="697" y="472" />
+              <mxPoint x="697" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_grpc_ing" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#6B7280;endArrow=classic;dashed=1;dashPattern=1 4;fontColor=#6B7280;fontSize=10;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="ingestion" value="gRPC (план): ListConnected / Disconnect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_lic" edge="1" parent="1" source="orgadmin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#8E44AD;endArrow=classic;fontColor=#8E44AD;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="licensing" value="POST /admin/licenses (X-Admin-Token) → key">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lic_db" edge="1" parent="1" source="licensing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#8E44AD;endArrow=classic;startArrow=classic;fontColor=#8E44AD;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="lic_db" value="ORM">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_lic" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#8E44AD;endArrow=classic;startArrow=classic;fontColor=#8E44AD;fontSize=10;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="licensing" value="POST /activate {key} ·1ч → JWT EdDSA :8100">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_prom" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#E6522C;endArrow=classic;dashed=1;fontColor=#E6522C;fontSize=10;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="prometheus" value="/metrics">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="505" y="708" />
+              <mxPoint x="641" y="708" />
+              <mxPoint x="641" y="778" />
+              <mxPoint x="705" y="778" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_worker_prom" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#E6522C;endArrow=classic;dashed=1;fontColor=#E6522C;fontSize=10;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="prometheus" value="/metrics">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="344" />
+              <mxPoint x="775" y="344" />
+              <mxPoint x="775" y="781" />
+              <mxPoint x="705" y="781" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_promtail_loki" edge="1" parent="1" source="promtail" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#7A9E2E;endArrow=classic;fontColor=#7A9E2E;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="loki" value="логи">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_graf_prom" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#F46800;endArrow=classic;dashed=1;fontColor=#F46800;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="prometheus" value="PromQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_graf_loki" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#F46800;endArrow=classic;dashed=1;fontColor=#F46800;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="loki" value="LogQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Сервис предсказания координат" id="bespilotki-prediction">
+    <mxGraphModel dx="1024" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2380" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="p2_0" />
+        <mxCell id="p2_1" parent="p2_0" />
+        <!-- ЗАГОЛОВОК -->
+        <mxCell id="p2_title" parent="p2_1" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontFamily=Comic Sans MS;fontColor=#1F2933;" value="СЕРВИС ПРЕДСКАЗАНИЯ КООРДИНАТ (worker) — конвейер TRN/EKF" vertex="1">
+          <mxGeometry height="44" width="1100" x="40" y="-50" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_line" edge="1" parent="p2_1" style="endArrow=none;html=1;strokeColor=#1565C0;strokeWidth=3;sketch=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="47" y="6" as="sourcePoint" />
+            <mxPoint x="760" y="6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- ВХОД -->
+        <mxCell id="p2_in" parent="p2_1" style="rhombus;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFE0B2;strokeColor=#FF6600;fontSize=11;fontStyle=1;" value="RabbitMQ&#xa;telemetry.raw" vertex="1">
+          <mxGeometry height="100" width="130" x="20" y="280" as="geometry" />
+        </mxCell>
+        <!-- 1. ПОЛУЧЕНИЕ -->
+        <mxCell id="p2_consumer" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E6F4EA;strokeColor=#2E7D32;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="1. Получение данных&#xa;&#xa;• Consumer (RabbitMQ)&#xa;• Декодирование (MAVLink)&#xa;• protobuf / json parser&#xa;• Валидация сообщений&#xa;• Инициализация задачи" vertex="1">
+          <mxGeometry height="160" width="195" x="195" y="120" as="geometry" />
+        </mxCell>
+        <!-- 2. ВАЛИДАЦИЯ -->
+        <mxCell id="p2_valid" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E6F4EA;strokeColor=#2E7D32;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="2. Валидация и очистка&#xa;&#xa;• CRC&#xa;• Проверка структуры&#xa;• Контроль целостности&#xa;• Проверка timestamp&#xa;• Anomaly filtering&#xa;• Нормализация" vertex="1">
+          <mxGeometry height="160" width="195" x="430" y="120" as="geometry" />
+        </mxCell>
+        <!-- 3. ПРЕДОБРАБОТКА -->
+        <mxCell id="p2_pre" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF8E1;strokeColor=#B8860B;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="3. Предобработка&#xa;&#xa;• ETL&#xa;• Синхронизация данных&#xa;• Ресемплинг&#xa;• Интерполяция&#xa;• Coordinate transform&#xa;• Локальная ENU СК&#xa;• Feature engineering" vertex="1">
+          <mxGeometry height="175" width="195" x="665" y="120" as="geometry" />
+        </mxCell>
+        <!-- ГЕО-СЛОЙ -->
+        <mxCell id="p2_anchor" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF8E1;strokeColor=#B8860B;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="Anchor Source (якоря)&#xa;&#xa;• GPS&#xa;• DEM&#xa;• Карта-якоря&#xa;• Магнитная карта" vertex="1">
+          <mxGeometry height="140" width="190" x="665" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_mapeng" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF8E1;strokeColor=#B8860B;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="Гео-движок (Map Engine)&#xa;&#xa;• Terrain lookup&#xa;• Высота / elevation&#xa;• Магнитное поле&#xa;• Ближайший якорь" vertex="1">
+          <mxGeometry height="140" width="190" x="900" y="345" as="geometry" />
+        </mxCell>
+        <!-- ML -->
+        <mxCell id="p2_ml" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="4. ML-инференс (Base Model)&#xa;&#xa;• Нейросеть&#xa;• Предсказание координат&#xa;• Confidence" vertex="1">
+          <mxGeometry height="140" width="195" x="900" y="130" as="geometry" />
+        </mxCell>
+        <!-- ИСТОЧНИКИ ДЛЯ FUSION -->
+        <mxCell id="p2_gps" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#6B7280;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="Опорные измерения&#xa;&#xa;• GPS&#xa;• Контрольные точки&#xa;• Якоря" vertex="1">
+          <mxGeometry height="110" width="180" x="1140" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_imu" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#6B7280;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="Инерциальные датчики&#xa;&#xa;• IMU&#xa;• Барометр&#xa;• Магнитометр" vertex="1">
+          <mxGeometry height="110" width="180" x="1140" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_phys" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#ffffff;strokeColor=#6B7280;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="Физическая модель&#xa;&#xa;• Ограничения движения&#xa;• Мат. модель&#xa;• Кинематика" vertex="1">
+          <mxGeometry height="120" width="180" x="1140" y="330" as="geometry" />
+        </mxCell>
+        <!-- FUSION -->
+        <mxCell id="p2_fusion" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=11;fontStyle=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="5. Fusion-ядро&#xa;Extended Kalman Filter&#xa;&#xa;• Объединение всех&#xa;  источников&#xa;• IMU / Baro / Magneto&#xa;• Физ. ограничения" vertex="1">
+          <mxGeometry height="190" width="195" x="1370" y="150" as="geometry" />
+        </mxCell>
+        <!-- АНОМАЛИИ -->
+        <mxCell id="p2_anom" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF0E8;strokeColor=#E6522C;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="6. Контроль аномалий&#xa;&#xa;• Потеря GPS&#xa;• Выбросы&#xa;• Огранич. скорости&#xa;• Огранич. ускорения&#xa;• Проверка физ. модели" vertex="1">
+          <mxGeometry height="190" width="190" x="1605" y="150" as="geometry" />
+        </mxCell>
+        <!-- РЕЗУЛЬТАТ -->
+        <mxCell id="p2_result" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF0E8;strokeColor=#E6522C;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="7. Формирование результата&#xa;&#xa;• Координаты&#xa;• Timestamp&#xa;• Confidence&#xa;• Producer" vertex="1">
+          <mxGeometry height="150" width="180" x="1835" y="120" as="geometry" />
+        </mxCell>
+        <!-- PUBLISH -->
+        <mxCell id="p2_pub" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFF0E8;strokeColor=#E6522C;fontSize=11;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;" value="8. Publishing&#xa;&#xa;• serialize&#xa;• encode&#xa;• publish" vertex="1">
+          <mxGeometry height="120" width="180" x="1835" y="320" as="geometry" />
+        </mxCell>
+        <!-- ВЫХОД -->
+        <mxCell id="p2_out" parent="p2_1" style="rhombus;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#FFE0B2;strokeColor=#FF6600;fontSize=11;fontStyle=1;" value="RabbitMQ&#xa;telemetry.solved" vertex="1">
+          <mxGeometry height="110" width="140" x="2055" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_backend" parent="p2_1" style="rounded=1;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E6F4EA;strokeColor=#2E7D32;fontSize=12;" value="Backend (app)&#xa;→ WS оператору" vertex="1">
+          <mxGeometry height="60" width="150" x="2230" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_pg" parent="p2_1" style="shape=cylinder3;whiteSpace=wrap;html=1;sketch=1;fontFamily=Comic Sans MS;fillColor=#E3F0FB;strokeColor=#336791;fontSize=12;" value="PostgreSQL" vertex="1">
+          <mxGeometry height="80" width="120" x="2245" y="360" as="geometry" />
+        </mxCell>
+        <!-- ЗАМЕТКА -->
+        <mxCell id="p2_note" parent="p2_1" style="text;html=1;align=left;verticalAlign=top;fontSize=11;fontFamily=Comic Sans MS;fontColor=#6B7280;" value="Сейчас worker — заглушка (логирует telemetry.raw); схема показывает целевой конвейер. Граница с app проходит через RabbitMQ: worker публикует telemetry.solved, app(telemetry) рассылает результат оператору по WS." vertex="1">
+          <mxGeometry height="70" width="640" x="195" y="540" as="geometry" />
+        </mxCell>
+        <!-- РЁБРА -->
+        <mxCell id="p2_e1" edge="1" parent="p2_1" source="p2_in" target="p2_consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;fontFamily=Comic Sans MS;strokeColor=#FF6600;endArrow=classic;fontSize=10;" value="consume">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e2" edge="1" parent="p2_1" source="p2_consumer" target="p2_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#2E7D32;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e3" edge="1" parent="p2_1" source="p2_valid" target="p2_pre" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#2E7D32;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e4" edge="1" parent="p2_1" source="p2_pre" target="p2_ml" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#1565C0;endArrow=classic;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e5" edge="1" parent="p2_1" source="p2_anchor" target="p2_mapeng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#B8860B;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e6" edge="1" parent="p2_1" source="p2_mapeng" target="p2_pre" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#B8860B;endArrow=classic;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Comic Sans MS;fontColor=#B8860B;fontSize=10;" value="гео-фичи">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e7" edge="1" parent="p2_1" source="p2_mapeng" target="p2_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#B8860B;endArrow=classic;dashed=1;fontFamily=Comic Sans MS;fontColor=#B8860B;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" value="terrain correction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e8" edge="1" parent="p2_1" source="p2_ml" target="p2_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#1565C0;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e9" edge="1" parent="p2_1" source="p2_gps" target="p2_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#6B7280;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e10" edge="1" parent="p2_1" source="p2_imu" target="p2_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#6B7280;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e11" edge="1" parent="p2_1" source="p2_phys" target="p2_fusion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#6B7280;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e12" edge="1" parent="p2_1" source="p2_fusion" target="p2_anom" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#E6522C;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e13" edge="1" parent="p2_1" source="p2_anom" target="p2_result" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#E6522C;endArrow=classic;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e14" edge="1" parent="p2_1" source="p2_result" target="p2_pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#E6522C;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e15" edge="1" parent="p2_1" source="p2_pub" target="p2_out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#FF6600;endArrow=classic;fontFamily=Comic Sans MS;fontColor=#FF6600;fontSize=10;" value="publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e16" edge="1" parent="p2_1" source="p2_out" target="p2_backend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#2E7D32;endArrow=classic;fontFamily=Comic Sans MS;fontColor=#2E7D32;fontSize=10;" value="consume solved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e17" edge="1" parent="p2_1" source="p2_out" target="p2_pg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;html=1;strokeColor=#336791;endArrow=classic;dashed=1;fontFamily=Comic Sans MS;fontColor=#336791;fontSize=10;" value="запись (план)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

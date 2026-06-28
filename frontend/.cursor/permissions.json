@@ -1,0 +1,29 @@
+{
+  "terminalAllowlist": [
+    "npm",
+    "npx playwright install chromium",
+    "Get-ChildItem",
+    "Out-Null",
+    "curl",
+    "python"
+  ],
+  "mcpAllowlist": [
+    "Figma:whoami",
+    "Figma:get_design_context",
+    "Figma:get_variable_defs",
+    "Figma:download_assets",
+    "Figma:get_screenshot",
+    "Figma:get_metadata",
+    "playwright:browser_navigate",
+    "playwright:browser_resize",
+    "playwright:browser_console_messages",
+    "playwright:browser_take_screenshot",
+    "playwright:browser_type",
+    "playwright:browser_evaluate"
+  ],
+  "autoRun": {
+    "allow_instructions": [
+      "Read-only npm scripts, curl downloads from figma.com, and Playwright browser checks are fine."
+    ]
+  }
+}

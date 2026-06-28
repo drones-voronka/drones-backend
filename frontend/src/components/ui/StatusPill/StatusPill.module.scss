@@ -1,0 +1,66 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+
+.compact {
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 11px;
+
+  .dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+// Tone sets the text + dot colour; `.filled` adds a faint matching background.
+.normal {
+  color: $color-success;
+}
+.warning {
+  color: $color-warning;
+}
+.critical {
+  color: $color-danger;
+}
+.info {
+  color: $color-info;
+}
+.neutral {
+  color: $color-text-muted;
+}
+
+.filled {
+  &.normal {
+    background-color: rgba(45, 208, 127, 0.12);
+  }
+  &.warning {
+    background-color: rgba(242, 181, 61, 0.12);
+  }
+  &.critical {
+    background-color: rgba(255, 92, 92, 0.12);
+  }
+  &.info {
+    background-color: rgba(74, 158, 255, 0.12);
+  }
+  &.neutral {
+    background-color: rgba(145, 159, 174, 0.12);
+  }
+}
